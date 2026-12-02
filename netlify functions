@@ -1,0 +1,26 @@
+export default async (req) => {
+  if (req.method !== "POST") return new Response("Nur POST", { status: 405 });
+
+  const { modell, body } = await req.json();
+  const erlaubt = ["gemini-2.5-flash", "gemini-2.5-flash-image"];
+  if (!erlaubt.includes(modell)) return new Response("Modell nicht erlaubt", { status: 400 });
+
+  const antwort = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/" + modell + ":generateContent",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": Netlify.env.get("GEMINI_KEY")
+      },
+      body: JSON.stringify(body)
+    }
+  );
+
+  return new Response(await antwort.text(), {
+    status: antwort.status,
+    headers: { "Content-Type": "application/json" }
+  });
+};
+
+export const config = { path: "/api/chat" };
