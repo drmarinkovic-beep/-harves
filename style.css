@@ -1,0 +1,59 @@
+body {
+  margin: 0; height: 100vh; overflow: hidden;
+  background: #000; color: #7fdbff;
+  font-family: 'Segoe UI', sans-serif;
+}
+.versteckt { display: none !important; }
+
+#hintergrund {
+  position: fixed; inset: 0; z-index: -1;
+  background: url('bilder/hintergrund.png') center / cover no-repeat;
+}
+#titel {
+  position: fixed; top: 4%; left: 6%;
+  font-size: clamp(22px, 5vw, 56px); font-weight: bold; font-style: italic;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: #bfeaff; text-shadow: 0 0 14px #00d0ff;
+}
+
+#loginBox, #einstellungen {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(90vw, 360px); padding: 24px;
+  background: #021524ee; border: 1px solid #00d0ff; border-radius: 14px;
+  box-shadow: 0 0 25px #00d0ff88;
+  display: flex; flex-direction: column; gap: 10px;
+}
+#loginFehler { color: #ff6b6b; font-size: 14px; }
+
+#app {
+  position: fixed; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-end; padding: 12px;
+}
+#status { margin-bottom: 8px; opacity: 0.85; }
+#chat {
+  width: min(95vw, 760px); flex: 1; overflow-y: auto; margin-top: 90px;
+  display: flex; flex-direction: column; gap: 10px; padding: 10px;
+}
+.nachricht {
+  padding: 10px 14px; border-radius: 12px; max-width: 85%;
+  background: #021524cc; border: 1px solid #00d0ff55;
+}
+.nachricht.nutzer { align-self: flex-end; background: #00406acc; }
+.nachricht img { max-width: 100%; border-radius: 8px; margin-top: 8px; }
+
+#eingabe { width: min(95vw, 760px); display: flex; gap: 8px; margin-top: 10px; }
+#plus {
+  width: 42px; height: 42px; border-radius: 50%; background: #00d0ff; color: #000;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: bold; cursor: pointer;
+}
+input {
+  padding: 10px; background: #021524; color: #7fdbff;
+  border: 1px solid #00d0ff; border-radius: 8px; font-size: 16px;
+}
+#text { flex: 1; }
+button {
+  padding: 10px 16px; background: #00d0ff; border: 0; border-radius: 8px;
+  font-weight: bold; cursor: pointer;
+}
+#leiste { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; justify-content: center; }
