@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harvest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hintergrund"></div>
+  <div id="titel">Harvest Industries</div>
+
+  <div id="loginBox">
+    <h2>Anmelden</h2>
+    <input id="name" placeholder="Dein Name (für den Schriftzug)">
+    <input id="email" type="email" placeholder="E-Mail">
+    <input id="passwort" type="password" placeholder="Passwort">
+    <button id="loginBtn">Anmelden</button>
+    <button id="registerBtn">Registrieren</button>
+    <button id="googleBtn">Mit Google anmelden</button>
+    <div id="loginFehler"></div>
+  </div>
+
+  <div id="app" class="versteckt">
+    <div id="status">Sag "Jarvis" oder tippe auf das Mikrofon</div>
+    <div id="chat"></div>
+    <div id="eingabe">
+      <label for="datei" id="plus">+</label>
+      <input id="datei" type="file" accept="image/*,.pdf,.txt" class="versteckt">
+      <input id="text" placeholder="Schreib etwas...">
+      <button id="mikro">🎤</button>
+      <button id="senden">Senden</button>
+    </div>
+    <div id="leiste">
+      <button id="bildschirmBtn">Bildschirm teilen</button>
+      <button id="einstellungenBtn">Einstellungen</button>
+      <button id="logoutBtn">Abmelden</button>
+    </div>
+  </div>
+
+  <div id="einstellungen" class="versteckt">
+    <h2>Einstellungen</h2>
+    <p>Eigener Hintergrund:</p>
+    <input id="hintergrundDatei" type="file" accept="image/*">
+    <button id="hintergrundReset">Standard-Hintergrund</button>
+    <button id="einstellungenZu">Schließen</button>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
